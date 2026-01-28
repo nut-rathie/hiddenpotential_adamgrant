@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden Potential - Visual Concepts</title>
+<style>
+  :root {
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --accent-green: #27ae60; /* Growth */
+    --accent-blue: #3498db; /* Potential */
+    --accent-gold: #f1c40f; /* Sponge/Kintsugi */
+    --accent-danger: #e74c3c; /* Toxin/Fragile */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 40px 20px;
+    color: var(--text-primary);
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #2c3e50;
+  }
+  
+  .subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+    font-weight: 400;
+  }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .card h2 {
+    font-size: 1.25rem;
+    margin-top: 0;
+    margin-bottom: 5px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+  }
+
+  .concept-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.4;
+    min-height: 40px;
+  }
+
+  /* --- VIZ 1: DISTANCE TRAVELED --- */
+  .mountain-stage {
+    position: relative;
+    height: 250px;
+    border-bottom: 3px solid #333;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding-bottom: 0;
+    background: linear-gradient(to top, #fff 0%, #f9f9f9 100%);
+  }
+  
+  .path-a, .path-b {
+    position: relative;
+    width: 50px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  
+  .path-a {
+    height: 180px; 
+    background: linear-gradient(to top, #e0e0e0 80%, #a2ccf5 80%);
+  }
+  
+  .path-b {
+    height: 220px; 
+    background: linear-gradient(to top, #e0e0e0 20%, #4caf50 20%);
+  }
+  
+  .start-line {
+    position: absolute;
+    width: 140%;
+    left: -20%;
+    border-top: 2px dashed #999;
+    text-align: center;
+  }
+  .start-line span {
+    background: #fff; font-size: 10px; padding: 0 4px; color: #666;
+  }
+  
+  .sl-a { bottom: 80%; }
+  .sl-b { bottom: 20%; }
+
+  .label-peak {
+    position: absolute;
+    top: -25px;
+    font-weight: bold;
+    font-size: 12px;
+  }
+  
+  .growth-zone {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  
+  .a-growth { height: 20%; background: #a2ccf5; color: #336699; }
+  .b-growth { height: 80%; background: #4caf50; animation: grow-up 3s ease-out infinite alternate; }
+
+  @keyframes grow-up {
+    from { height: 10%; opacity: 0.5; }
+    to { height: 80%; opacity: 1; }
+  }
+
+  /* --- VIZ 2: SCAFFOLDING --- */
+  .building-site {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 250px;
+    position: relative;
+    background: #fdfdfd;
+  }
+
+  .pillar {
+    width: 50px;
+    background: #2c3e50;
+    margin: 0 10px;
+    z-index: 2;
+    border-radius: 4px 4px 0 0;
+    animation: build-skill 6s infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 12px;
+  }
+
+  .scaffold-left, .scaffold-right {
+    width: 15px;
+    background: repeating-linear-gradient(45deg, #f39c12, #f39c12 5px, #e67e22 5px, #e67e22 10px);
+    position: absolute;
+    bottom: 0;
+    transition: all 0.5s;
+    opacity: 0.8;
+  }
+  
+  .scaffold-left { left: 35%; animation: scaffold-anim 6s infinite; }
+  .scaffold-right { right: 35%; animation: scaffold-anim 6s infinite; }
+  
+  .support-beam {
+    position: absolute;
+    height: 5px;
+    background: #e67e22;
+    width: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: beam-anim 6s infinite;
+  }
+
+  @keyframes scaffold-anim {
+    0% { height: 0; opacity: 0; }
+    15% { height: 150px; opacity: 1; }
+    65% { height: 150px; opacity: 1; }
+    80% { height: 150px; opacity: 0; transform: scaleX(1.5); }
+    100% { height: 0; opacity: 0; }
+  }
+
+  @keyframes build-skill {
+    0% { height: 10px; background: #2c3e50; }
+    15% { height: 10px; }
+    65% { height: 160px; background: #2c3e50; }
+    80% { height: 160px; background: #27ae60; }
+    100% { height: 160px; background: #27ae60; }
+  }
+  
+  @keyframes beam-anim {
+    0% { opacity: 0; bottom: 10px; }
+    15% { opacity: 1; bottom: 50px; }
+    40% { bottom: 120px; }
+    65% { opacity: 1; bottom: 150px;}
+    80% { opacity: 0; bottom: 160px; }
+    100% { opacity: 0; }
+  }
+
+  /* --- VIZ 3: SPONGE MODE --- */
+  .sponge-viz {
+    background: #eefbff;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    height: 250px;
+  }
+
+  .stream {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    width: 40px;
+  }
+
+  .particle {
+    width: 10px; height: 10px; border-radius: 50%;
+    animation: flow 2.5s linear infinite;
+  }
+  .nutrient { background: #27ae60; box-shadow: 0 0 5px #27ae60; }
+  .toxin { background: #c0392b; border: 1px solid #a93226; }
+
+  .sponge-body {
+    width: 100px;
+    height: 100px;
+    background: #f1c40f;
+    border-radius: 16px;
+    position: relative;
+    border: 3px solid #d4ac0d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #7d6608;
+    font-weight: bold;
+    font-size: 12px;
+    z-index: 10;
+  }
+  
+  .pores {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-image: radial-gradient(#d4ac0d 15%, transparent 16%);
+    background-size: 15px 15px;
+    opacity: 0.5;
+  }
+
+  .filter-zone {
+    width: 40px;
+    height: 80%;
+    border-left: 2px dashed #aaa;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-left: 10px;
+  }
+
+  @keyframes flow {
+    0% { transform: translateX(0); opacity: 0; }
+    20% { opacity: 1; }
+    50% { opacity: 1; }
+    100% { transform: translateX(160px); opacity: 0; }
+  }
+
+  /* --- VIZ 4: IMPERFECTIONISM --- */
+  .comp-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 12px;
+    height: 250px;
+  }
+
+  .model {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 45%;
+    text-align: center;
+  }
+
+  .perfect-circle {
+    width: 80px; height: 80px;
+    border: 2px solid #e74c3c;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #c0392b;
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .crack {
+    position: absolute;
+    width: 100%; height: 2px;
+    background: #e74c3c;
+    transform: rotate(45deg);
+  }
+  
+  .wabi-sabi {
+    width: 80px; height: 80px;
+    background: #34495e;
+    clip-path: polygon(10% 0%, 90% 5%, 100% 90%, 85% 100%, 15% 95%, 0% 15%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 10px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  
+  .gold-repair {
+    position: absolute;
+    width: 120%; height: 3px;
+    background: #f1c40f;
+    transform: rotate(-20deg);
+    box-shadow: 0 0 5px #f1c40f;
+    animation: glint 3s infinite;
+  }
+
+  @keyframes glint {
+    0% { opacity: 0.8; }
+    50% { opacity: 1; box-shadow: 0 0 10px #f1c40f; }
+    100% { opacity: 0.8; }
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+    display: inline-block;
+  }
+
+</style>
+</head>
+<body>
+
+  <h1>Hidden Potential</h1>
+  <div class="subtitle">Representative Visual Models based on the concepts by Adam Grant</div>
+
+  <div class="grid-container">
+    
+    <div class="card">
+      <h2>1. The Physics of Potential</h2>
+      <div class="concept-desc">Don't judge by the Peak (current status). Judge by the <strong>Distance Traveled</strong> (growth from the starting point).</div>
+      <div class="mountain-stage">
+        <div style="text-align:center">
+          <div class="path-a">
+            <span class="label-peak">Peak</span>
+            <div class="start-line sl-a"><span>Start High</span></div>
+            <div class="growth-zone a-growth"></div>
+          </div>
+          <div style="font-size:11px; margin-top:5px; color:#999;">Privilege</div>
+        </div>
+        <div style="text-align:center">
+          <div class="path-b">
+            <span class="label-peak">Peak</span>
+            <div class="start-line sl-b"><span>Start Low</span></div>
+            <div class="growth-zone b-growth">POTENTIAL</div>
+          </div>
+          <div style="font-size:11px; margin-top:5px; font-weight:bold;">Grit</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Scaffolding</h2>
+      <div class="concept-desc">Scaffolding is a temporary structure. It supports you while you build skills, then is removed to allow independence.</div>
+      <div class="building-site">
+        <div class="scaffold-left"></div>
+        <div class="pillar">SKILL</div>
+        <div class="scaffold-right"></div>
+        <div class="support-beam"></div>
+        
+        <div style="position:absolute; top:10px; right:10px; font-size:10px; color:#666; text-align:right;">
+          Stages:<br>1. Support<br>2. Build<br>3. Remove
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Sponge Mode</h2>
+      <div class="concept-desc">Be proactive, not reactive. Absorb the nutrients (constructive feedback) but filter out the toxins (hate/ego).</div>
+      <div class="sponge-viz">
+        <div class="stream">
+          <div style="font-size:10px; color:#666;">Input</div>
+          <div class="particle nutrient" style="animation-delay: 0s;"></div>
+          <div class="particle toxin" style="animation-delay: 0.6s;"></div>
+          <div class="particle nutrient" style="animation-delay: 1.2s;"></div>
+        </div>
+
+        <div style="position:relative; z-index:10; text-align:center;">
+          <div class="sponge-body">
+            <div class="pores"></div>
+            Filter
+          </div>
+        </div>
+
+        <div class="filter-zone">
+          <div style="font-size:10px; color:#666;">Growth</div>
+          <div class="particle nutrient" style="margin:5px 0;"></div>
+          <div class="particle nutrient" style="margin:5px 0;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Imperfectionism</h2>
+      <div class="concept-desc">Perfectionism is brittle. <strong>Imperfectionism</strong> (Wabi Sabi) tolerates flaws and repairs them to become stronger.</div>
+      <div class="comp-container">
+        <div class="model">
+          <div class="perfect-circle">
+            <div class="crack"></div>
+            Fragile
+          </div>
+          <div class="badge" style="background:#fcebe9; color:#c0392b;">Perfectionist</div>
+          <div style="font-size:11px; margin-top:5px; color:#666;">Breaks at first error</div>
+        </div>
+
+        <div class="model">
+          <div class="wabi-sabi">
+            <div class="gold-repair"></div>
+            Resilient
+          </div>
+          <div class="badge" style="background:#eafaf1; color:#27ae60;">Imperfectionist</div>
+          <div style="font-size:11px; margin-top:5px; color:#666;">Grows through repair</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
